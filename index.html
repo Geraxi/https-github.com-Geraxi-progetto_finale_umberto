@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presto.it</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AI Models for Face Detection -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+    <style>
+      :root {
+        /* Palette Definition */
+        --c-turquoise: #02aabd;
+        --c-deep-teal: #017582;
+        --c-midnight: #013036;
+        --c-mint: #f0fbfb;
+        
+        /* Bootstrap Overrides */
+        --bs-primary: var(--c-turquoise);
+        --bs-primary-rgb: 2, 170, 189;
+        
+        --bs-secondary: var(--c-deep-teal);
+        --bs-secondary-rgb: 1, 117, 130;
+        
+        --bs-dark: var(--c-midnight);
+        --bs-dark-rgb: 1, 48, 54;
+        
+        --bs-body-bg: var(--c-mint);
+        --bs-body-color: var(--c-midnight);
+        
+        --bs-link-color: var(--c-deep-teal);
+        --bs-link-hover-color: var(--c-turquoise);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      
+      /* Navbar Background Override */
+      .bg-primary {
+        background-color: var(--c-turquoise) !important;
+      }
+
+      .text-primary {
+        color: var(--c-turquoise) !important;
+      }
+
+      .text-secondary {
+        color: var(--c-deep-teal) !important;
+      }
+
+      .btn-primary {
+        background-color: var(--c-turquoise);
+        border-color: var(--c-turquoise);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background-color: var(--c-deep-teal);
+        border-color: var(--c-deep-teal);
+      }
+
+      .btn-secondary {
+        background-color: var(--c-deep-teal);
+        border-color: var(--c-deep-teal);
+        color: #fff;
+      }
+      .btn-secondary:hover {
+        background-color: var(--c-midnight);
+        border-color: var(--c-midnight);
+      }
+
+      .btn-outline-primary {
+        color: var(--c-turquoise);
+        border-color: var(--c-turquoise);
+      }
+      .btn-outline-primary:hover {
+        background-color: var(--c-turquoise);
+        border-color: var(--c-turquoise);
+        color: #fff;
+      }
+
+      .hero-section {
+        /* Gradient from Midnight Blue to Deep Teal overlaying an E-commerce image */
+        background: linear-gradient(rgba(1, 48, 54, 0.9), rgba(1, 117, 130, 0.8)), url('https://images.unsplash.com/photo-1556740758-90de2742e1e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .category-card {
+        transition: transform 0.2s;
+        border: 1px solid transparent;
+        background-color: #ffffff; /* Explicit white for cards */
+        box-shadow: 0 2px 4px rgba(1, 48, 54, 0.05);
+      }
+      .category-card:hover {
+        transform: translateY(-3px);
+        background-color: #ffffff;
+        border-color: var(--c-turquoise);
+      }
+      
+      .category-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--c-mint);
+        color: var(--c-deep-teal);
+        transition: all 0.3s;
+      }
+      .category-card:hover .category-icon-wrapper {
+        background-color: var(--c-turquoise);
+        color: white;
+      }
+
+      .ad-card-img-container {
+        height: 200px;
+        overflow: hidden;
+        background-color: var(--c-mint);
+      }
+      .ad-card-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .card:hover .ad-card-img-container img {
+        transform: scale(1.1);
+      }
+
+      /* Custom utility for Midnight Blue Text if needed */
+      .text-midnight {
+        color: var(--c-midnight) !important;
+      }
+      
+      /* Ensure Footer is Midnight Blue */
+      .bg-dark {
+        background-color: var(--c-midnight) !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
