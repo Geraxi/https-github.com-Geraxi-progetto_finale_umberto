@@ -193,6 +193,7 @@ interface AdContextType {
   addAd: (ad: Ad) => void;
   approveAd: (id: string) => void;
   rejectAd: (id: string) => void;
+  resetAdStatus: (id: string) => void;
 }
 
 const AdContext = createContext<AdContextType | undefined>(undefined);
@@ -220,8 +221,12 @@ export const AdProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     setLocalAds(prev => prev.map(ad => ad.id === id ? { ...ad, status: 'rejected' } : ad));
   };
 
+  const resetAdStatus = (id: string) => {
+    setLocalAds(prev => prev.map(ad => ad.id === id ? { ...ad, status: 'pending' } : ad));
+  };
+
   return (
-    <AdContext.Provider value={{ ads, allAds, addAd, approveAd, rejectAd }}>
+    <AdContext.Provider value={{ ads, allAds, addAd, approveAd, rejectAd, resetAdStatus }}>
       {children}
     </AdContext.Provider>
   );

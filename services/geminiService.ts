@@ -66,3 +66,45 @@ export const suggestPrice = async (title: string, category: Category): Promise<s
         return "0";
       }
 }
+
+export const validateAdContent = async (title: string, description: string): Promise<{ allowed: boolean; reason?: string }> => {
+  if (!ai || !apiKey) return { allowed: true }; // Allow if AI is offline to not block app
+
+  try {
+    const prompt = `
+      You are a Content Safety Moderator for a general marketplace (Presto.it).
+      Analyze the following Ad Title and Description.
+      
+      PROHIBITED ITEMS:
+      - Alcohol, Tobacco, Nicotine
+      - Drugs, Marijuana, CBD, Weed, Paraphernalia
+      - Weapons, Ammunition, Explosives
+      - Adult/Pornographic content
+      - Illegal services
+      
+      Title: "${title}"
+      Description: "${description}"
+      
+      If the ad contains or promotes any PROHIBITED ITEMS, reply exactly with: "UNSAFE: [Brief Reason]"
+      If the ad is safe and appropriate for a general audience, reply exactly with: "SAFE"
+    `;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: prompt,
+    });
+
+    const text = response.text?.trim() || "SAFE";
+
+    if (text.startsWith("UNSAFE")) {
+        const reason = text.replace("UNSAFE:", "").trim();
+        return { allowed: false, reason };
+    }
+
+    return { allowed: true };
+
+  } catch (error) {
+    console.error("Gemini Safety Check Error:", error);
+    return { allowed: true }; // Fail open if API errors
+  }
+};

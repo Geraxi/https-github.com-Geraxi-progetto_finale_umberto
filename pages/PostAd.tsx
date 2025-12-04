@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Ad, Category, AdFormData } from '../types';
-import { generateAdDescription, suggestPrice } from '../services/geminiService';
+import { generateAdDescription, suggestPrice, validateAdContent } from '../services/geminiService';
 import { Wand2, Loader2, Sparkles, UploadCloud, Trash2, ShieldCheck, EyeOff } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -233,7 +233,7 @@ const PostAd: React.FC = () => {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
 
@@ -245,6 +245,23 @@ const PostAd: React.FC = () => {
     if (imageProcessing) {
         alert("Please wait for image processing to complete.");
         return;
+    }
+
+    // --- Content Safety Check ---
+    setLoading(true); // Reuse main loading state or use a specific one
+    const statusMessage = document.createElement('div');
+    // Using a simple alert for blocking is safer than relying on UI state updates mid-submit
+    
+    try {
+        const safetyCheck = await validateAdContent(formData.title, formData.description);
+        
+        if (!safetyCheck.allowed) {
+            alert(`${t('postAd.safetyError')}\n\nReason: ${safetyCheck.reason}`);
+            setLoading(false);
+            return; // STOP SUBMISSION
+        }
+    } catch (err) {
+        console.error("Safety check failed, failing open (optional)", err);
     }
 
     const finalAd: Ad = {
@@ -260,6 +277,7 @@ const PostAd: React.FC = () => {
     
     addAd(finalAd);
     alert(t('postAd.success'));
+    setLoading(false);
     navigate('/seller-dashboard');
   };
 
@@ -494,7 +512,14 @@ const PostAd: React.FC = () => {
                       className="btn btn-primary px-5 fw-bold shadow-sm"
                       disabled={loading || imageProcessing}
                   >
-                      {t('postAd.submit')}
+                      {loading ? (
+                          <div className="d-flex align-items-center gap-2">
+                              <Loader2 size={16} className="animate-spin" />
+                              {t('postAd.checkingSafety')}
+                          </div>
+                      ) : (
+                          t('postAd.submit')
+                      )}
                   </button>
               </div>
             </form>

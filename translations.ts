@@ -1,3 +1,4 @@
+
 import { Category } from './types';
 
 export type Language = 'en' | 'it' | 'es';
@@ -142,6 +143,8 @@ export const translations = {
       processingImage: 'Processing image...',
       detectingFaces: 'Detecting faces for privacy...',
       applyingWatermark: 'Applying watermark...',
+      checkingSafety: 'Checking content safety...',
+      safetyError: 'Listing Rejected: This item violates our policy against prohibited items (e.g., alcohol, drugs, weapons).',
       conditions: {
         new: 'New',
         likeNew: 'Like New',
@@ -157,6 +160,26 @@ export const translations = {
         approve: 'Approve',
         reject: 'Reject',
         earned: 'Total Earned',
+        tabs: {
+            queue: 'Review Queue',
+            history: 'History'
+        },
+        stats: {
+            pending: 'Pending',
+            approved: 'Approved',
+            rejected: 'Rejected'
+        },
+        history: {
+            title: 'Action History',
+            action: 'Last Action',
+            undo: 'Undo',
+            empty: 'No history available.'
+        },
+        modal: {
+            title: 'Review Ad',
+            close: 'Close',
+            quickView: 'Quick View'
+        }
     },
     seller: {
         title: 'Seller Dashboard',
@@ -346,6 +369,8 @@ export const translations = {
       processingImage: 'Elaborazione immagine...',
       detectingFaces: 'Oscuramento volti in corso...',
       applyingWatermark: 'Applicazione watermark...',
+      checkingSafety: 'Controllo sicurezza contenuti...',
+      safetyError: 'Annuncio Rifiutato: Questo articolo viola la nostra politica (es. alcol, droghe, armi).',
       conditions: {
         new: 'Nuovo',
         likeNew: 'Come Nuovo',
@@ -361,6 +386,26 @@ export const translations = {
         approve: 'Approva',
         reject: 'Rifiuta',
         earned: 'Totale Guadagnato',
+        tabs: {
+            queue: 'Coda Revisione',
+            history: 'Cronologia'
+        },
+        stats: {
+            pending: 'In Attesa',
+            approved: 'Approvati',
+            rejected: 'Rifiutati'
+        },
+        history: {
+            title: 'Cronologia Azioni',
+            action: 'Ultima Azione',
+            undo: 'Annulla',
+            empty: 'Nessuna cronologia disponibile.'
+        },
+        modal: {
+            title: 'Revisione Annuncio',
+            close: 'Chiudi',
+            quickView: 'Anteprima Rapida'
+        }
     },
     seller: {
         title: 'Dashboard Venditore',
@@ -550,6 +595,8 @@ export const translations = {
       processingImage: 'Procesando imagen...',
       detectingFaces: 'Difuminando caras...',
       applyingWatermark: 'Aplicando marca de agua...',
+      checkingSafety: 'Verificando seguridad...',
+      safetyError: 'Anuncio Rechazado: Este artículo viola nuestra política (ej. alcohol, drogas, armas).',
       conditions: {
         new: 'Nuevo',
         likeNew: 'Como Nuevo',
@@ -565,6 +612,26 @@ export const translations = {
         approve: 'Aprobar',
         reject: 'Rechazar',
         earned: 'Total Ganado',
+        tabs: {
+            queue: 'Cola de Revisión',
+            history: 'Historial'
+        },
+        stats: {
+            pending: 'Pendiente',
+            approved: 'Aprobado',
+            rejected: 'Rechazado'
+        },
+        history: {
+            title: 'Historial de Acciones',
+            action: 'Última Acción',
+            undo: 'Deshacer',
+            empty: 'No hay historial disponible.'
+        },
+        modal: {
+            title: 'Revisar Anuncio',
+            close: 'Cerrar',
+            quickView: 'Vista Rápida'
+        }
     },
     seller: {
         title: 'Panel de Vendedor',
