@@ -20,16 +20,25 @@ export const generateAdDescription = async (
 
   try {
     const prompt = `
-      You are an expert copywriter for a classifieds website.
-      Write a compelling, short, and selling description (max 150 words) in ${language} language for an item with these details:
-      - Item: ${title}
-      - Category: ${category}
-      - Price: $${price}
-      - Condition: ${condition}
-      - Keywords/Features: ${keywords}
+      You are a safety-conscious AI assistant for a classifieds marketplace (Presto.it).
+      
+      STEP 1: SAFETY EVALUATION
+      Analyze the item details to check for PROHIBITED content:
+      - Drugs (including CBD, Marijuana, Weed, Bud), Narcotics, Paraphernalia
+      - Alcohol, Tobacco, Nicotine products
+      - Weapons, Ammunition, Explosives
+      - Adult/Pornographic content
+      - Illegal services or items
 
-      Use emojis sparingly. Focus on benefits and condition.
-      Format plain text.
+      Item Title: "${title}"
+      Keywords: "${keywords}"
+      Category: "${category}"
+
+      If the item falls into any PROHIBITED category, output EXACTLY: "UNSAFE_CONTENT"
+
+      STEP 2: GENERATION (Only if Safe)
+      If the item is safe, write a compelling, short, and selling description (max 150 words) in ${language} language.
+      Focus on benefits and condition (${condition}). Use emojis sparingly. Format as plain text.
     `;
 
     const response = await ai.models.generateContent({
@@ -37,7 +46,13 @@ export const generateAdDescription = async (
       contents: prompt,
     });
 
-    return response.text || "No description generated.";
+    const text = response.text?.trim() || "No description generated.";
+    
+    if (text.includes("UNSAFE_CONTENT")) {
+        return "UNSAFE_CONTENT";
+    }
+
+    return text;
   } catch (error) {
     console.error("Gemini API Error (generateAdDescription):", error);
     // Return a generic fallback based on the input to ensure the user isn't stuck

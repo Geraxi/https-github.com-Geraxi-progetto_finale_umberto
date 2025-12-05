@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Ad, Category, AdFormData } from '../types';
 import { generateAdDescription, suggestPrice, validateAdContent } from '../services/geminiService';
-import { Wand2, Loader2, Sparkles, UploadCloud, Trash2, ShieldCheck, EyeOff } from 'lucide-react';
+import { Wand2, Loader2, Sparkles, UploadCloud, Trash2, ShieldCheck, EyeOff, AlertTriangle, XCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useAds } from '../contexts/AdContext';
@@ -21,6 +21,7 @@ const PostAd: React.FC = () => {
   const [imageProcessing, setImageProcessing] = useState(false);
   const [imageStatus, setImageStatus] = useState('');
   const [isDragging, setIsDragging] = useState(false);
+  const [safetyAlert, setSafetyAlert] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   useEffect(() => {
@@ -55,8 +56,14 @@ const PostAd: React.FC = () => {
     }
     setLoading(true);
     const desc = await generateAdDescription(formData.title, formData.category, formData.price, condition, keywords, language);
-    setFormData(prev => ({ ...prev, description: desc }));
     setLoading(false);
+    
+    if (desc === 'UNSAFE_CONTENT') {
+        setSafetyAlert(t('postAd.safetyWarningGeneration'));
+        return;
+    }
+
+    setFormData(prev => ({ ...prev, description: desc }));
   };
 
   const handleSuggestPrice = async () => {
@@ -248,15 +255,13 @@ const PostAd: React.FC = () => {
     }
 
     // --- Content Safety Check ---
-    setLoading(true); // Reuse main loading state or use a specific one
-    const statusMessage = document.createElement('div');
-    // Using a simple alert for blocking is safer than relying on UI state updates mid-submit
+    setLoading(true);
     
     try {
         const safetyCheck = await validateAdContent(formData.title, formData.description);
         
         if (!safetyCheck.allowed) {
-            alert(`${t('postAd.safetyError')}\n\nReason: ${safetyCheck.reason}`);
+            setSafetyAlert(`${t('postAd.safetyError')}\n\nReason: ${safetyCheck.reason}`);
             setLoading(false);
             return; // STOP SUBMISSION
         }
@@ -286,6 +291,28 @@ const PostAd: React.FC = () => {
   return (
     <div className="min-vh-100 bg-light py-5">
       <div className="container" style={{maxWidth: '800px'}}>
+        {/* Safety Popup Modal */}
+        {safetyAlert && (
+            <div className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style={{zIndex: 2000, backgroundColor: 'rgba(0,0,0,0.6)'}}>
+                <div className="card border-0 shadow-lg animate-fade-in" style={{maxWidth: '500px', animation: 'fadeIn 0.3s'}}>
+                    <div className="card-header bg-danger text-white fw-bold d-flex justify-content-between align-items-center py-3">
+                        <span className="d-flex align-items-center gap-2 fs-5"><AlertTriangle size={24}/> Safety Violation Detected</span>
+                        <button type="button" className="btn-close btn-close-white" onClick={() => setSafetyAlert(null)}></button>
+                    </div>
+                    <div className="card-body p-4 text-center">
+                         <div className="mb-3 text-danger">
+                             <XCircle size={64} />
+                         </div>
+                        <h4 className="fw-bold text-danger mb-3">Action Blocked</h4>
+                        <p className="lead fs-6 mb-0 text-secondary">{safetyAlert}</p>
+                    </div>
+                    <div className="card-footer bg-light border-0 text-center py-3">
+                        <button className="btn btn-danger px-5 fw-bold" onClick={() => setSafetyAlert(null)}>I Understand</button>
+                    </div>
+                </div>
+            </div>
+        )}
+
         <div className="card shadow-lg border-0 overflow-hidden">
           <div className="card-header bg-primary text-white p-4 border-0">
             <h1 className="h4 fw-bold mb-1 d-flex align-items-center gap-2">

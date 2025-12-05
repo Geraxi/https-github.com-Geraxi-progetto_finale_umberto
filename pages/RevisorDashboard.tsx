@@ -1,8 +1,9 @@
+
 import React, { useState } from 'react';
 import { useAds } from '../contexts/AdContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Check, X, DollarSign, Clock, Archive, Undo2, Eye, Calendar, MapPin } from 'lucide-react';
+import { Check, X, DollarSign, Clock, Archive, Undo2, Eye, Calendar, MapPin, CheckCircle, XCircle } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import { Ad } from '../types';
 
@@ -12,6 +13,7 @@ const RevisorDashboard: React.FC = () => {
     const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState<'queue' | 'history'>('queue');
     const [selectedAd, setSelectedAd] = useState<Ad | null>(null);
+    const [notification, setNotification] = useState<{message: string, type: 'success' | 'danger'} | null>(null);
 
     if (!user || user.role !== 'revisor') {
         return <Navigate to="/" />;
@@ -20,17 +22,24 @@ const RevisorDashboard: React.FC = () => {
     const pendingAds = allAds.filter(ad => ad.status === 'pending');
     const historyAds = allAds.filter(ad => ad.status !== 'pending');
 
+    const showNotification = (message: string, type: 'success' | 'danger') => {
+        setNotification({ message, type });
+        setTimeout(() => setNotification(null), 3000);
+    };
+
     const handleApprove = (id: string, e?: React.MouseEvent) => {
         e?.stopPropagation();
         approveAd(id);
         incrementWallet(5); // Earn $5
         setSelectedAd(null);
+        showNotification(t('revisor.feedback.approved'), 'success');
     };
 
     const handleReject = (id: string, e?: React.MouseEvent) => {
         e?.stopPropagation();
         rejectAd(id);
         setSelectedAd(null);
+        showNotification(t('revisor.feedback.rejected'), 'danger');
     };
 
     const handleUndo = (id: string, status: string) => {
@@ -38,6 +47,7 @@ const RevisorDashboard: React.FC = () => {
             incrementWallet(-5); // Deduct earnings if undoing approval
         }
         resetAdStatus(id);
+        showNotification(t('revisor.feedback.undone'), 'success');
     };
 
     return (
@@ -257,6 +267,21 @@ const RevisorDashboard: React.FC = () => {
                                     <Check size={18} /> {t('revisor.approve')}
                                 </button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Toast Notification */}
+            {notification && (
+                <div className={`toast-container position-fixed bottom-0 end-0 p-3`} style={{zIndex: 1050}}>
+                    <div className={`toast show align-items-center text-white bg-${notification.type} border-0 shadow`}>
+                        <div className="d-flex">
+                            <div className="toast-body d-flex align-items-center gap-2">
+                                {notification.type === 'success' ? <CheckCircle size={18}/> : <XCircle size={18}/>}
+                                {notification.message}
+                            </div>
+                            <button type="button" className="btn-close btn-close-white me-2 m-auto" onClick={() => setNotification(null)}></button>
                         </div>
                     </div>
                 </div>

@@ -145,6 +145,7 @@ export const translations = {
       applyingWatermark: 'Applying watermark...',
       checkingSafety: 'Checking content safety...',
       safetyError: 'Listing Rejected: This item violates our policy against prohibited items (e.g., alcohol, drugs, weapons).',
+      safetyWarningGeneration: 'WARNING: We cannot generate a description for this item as it appears to violate our safety policy (e.g., Drugs, Alcohol, Weapons).',
       conditions: {
         new: 'New',
         likeNew: 'Like New',
@@ -179,6 +180,11 @@ export const translations = {
             title: 'Review Ad',
             close: 'Close',
             quickView: 'Quick View'
+        },
+        feedback: {
+            approved: 'Ad approved! +$5.00 added to wallet.',
+            rejected: 'Ad rejected.',
+            undone: 'Action undone successfully.'
         }
     },
     seller: {
@@ -371,6 +377,7 @@ export const translations = {
       applyingWatermark: 'Applicazione watermark...',
       checkingSafety: 'Controllo sicurezza contenuti...',
       safetyError: 'Annuncio Rifiutato: Questo articolo viola la nostra politica (es. alcol, droghe, armi).',
+      safetyWarningGeneration: 'ATTENZIONE: Non possiamo generare una descrizione per questo articolo in quanto sembra violare la nostra politica di sicurezza (es. Droghe, Alcol, Armi).',
       conditions: {
         new: 'Nuovo',
         likeNew: 'Come Nuovo',
@@ -405,6 +412,11 @@ export const translations = {
             title: 'Revisione Annuncio',
             close: 'Chiudi',
             quickView: 'Anteprima Rapida'
+        },
+        feedback: {
+            approved: 'Annuncio approvato! €5.00 aggiunti al portafoglio.',
+            rejected: 'Annuncio rifiutato.',
+            undone: 'Azione annullata con successo.'
         }
     },
     seller: {
@@ -597,6 +609,7 @@ export const translations = {
       applyingWatermark: 'Aplicando marca de agua...',
       checkingSafety: 'Verificando seguridad...',
       safetyError: 'Anuncio Rechazado: Este artículo viola nuestra política (ej. alcohol, drogas, armas).',
+      safetyWarningGeneration: 'ADVERTENCIA: No podemos generar una descripción para este artículo ya que parece violar nuestra política de seguridad (ej. Drogas, Alcohol, Armas).',
       conditions: {
         new: 'Nuevo',
         likeNew: 'Como Nuevo',
@@ -631,6 +644,11 @@ export const translations = {
             title: 'Revisar Anuncio',
             close: 'Cerrar',
             quickView: 'Vista Rápida'
+        },
+        feedback: {
+            approved: '¡Anuncio aprobado! +$5.00 a la billetera.',
+            rejected: 'Anuncio rechazado.',
+            undone: 'Acción deshecha con éxito.'
         }
     },
     seller: {
